@@ -649,6 +649,25 @@ gather_eventstreams() {
   fi
 }
 
+gather_eem_assets_crs() {
+  NAMESPACE="$1"
+  LOG_LOCATION="$2"
+
+  INSTALLED_CRDS=$(kubectl api-resources --api-group=events.ibm.com -o name 2> /dev/null)
+  ASSETS_CRDS_FOUND=()
+  for ASSETS_CRD in "${EEM_ASSETS_CRDS[@]}"; do
+    if echo "${INSTALLED_CRDS}" | grep -qx "${ASSETS_CRD}"; then
+      ASSETS_CRDS_FOUND+=("${ASSETS_CRD}")
+    else
+      printf "INFO: %s is not installed, skipping\n" "${ASSETS_CRD}" | tee -a "${BASE_LOG}"
+    fi
+  done
+
+  if [ "${#ASSETS_CRDS_FOUND[@]}" -gt 0 ]; then
+    gather_crds_and_crs "${NAMESPACE}" "${LOG_LOCATION}" "${ASSETS_CRDS_FOUND[*]}"
+  fi
+}
+
 gather_eem() {
   NAMESPACE="$1"
   LOG_LOCATION="$2"
@@ -677,6 +696,7 @@ gather_eem() {
 
   done
 
+  gather_eem_assets_crs "${NAMESPACE}" "${LOG_LOCATION}"
 }
 
 gather_eventprocessing() {
@@ -809,6 +829,17 @@ declare -a ES_OPERATOR_CERT_SECRETS=(
 declare -a EEM_OPERATOR_CRDS=(
     "eventendpointmanagements.events.ibm.com"
     "eventgateways.events.ibm.com"
+)
+
+# EEM asset custom resources. These CRDs only exist with operator versions that support them: v11.10+.
+# Referenced secrets (credentials, certificates) are deliberately not collected.
+declare -a EEM_ASSETS_CRDS=(
+    "kafkaclusters.events.ibm.com"
+    "sourcetopics.events.ibm.com"
+    "virtualtopics.events.ibm.com"
+    "clientauthenticationsets.events.ibm.com"
+    "organizationcacertificates.events.ibm.com"
+    "oauth2configurations.events.ibm.com"
 )
 
 declare -a OPERATOR_RESOURCES=(
