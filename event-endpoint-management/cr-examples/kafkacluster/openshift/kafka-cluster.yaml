@@ -1,0 +1,20 @@
+apiVersion: events.ibm.com/v1beta1
+kind: KafkaCluster
+metadata:
+  name: my-kafka-cluster
+  namespace: <namespace>
+  labels:
+    backup.events.ibm.com/component: kafkacluster
+spec:
+  eventEndpointManagementRef: <eem-instance-name>
+  displayName: My Kafka Cluster
+  bootstrapServers:
+    - host: <kafka-bootstrap-host>
+      port: <kafka-bootstrap-port>
+  trustedCertificateSecretRef: <tls-ca-secret-name>
+  credentials:
+    type: SASL
+    kafkaCredentialsSecretRef: <kafka-credentials-secret-name>
+  collaborators:
+    groups:
+      - <group-name>

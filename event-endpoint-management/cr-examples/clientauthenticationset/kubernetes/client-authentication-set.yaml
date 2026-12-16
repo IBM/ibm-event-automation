@@ -1,0 +1,12 @@
+apiVersion: events.ibm.com/v1beta1
+kind: ClientAuthenticationSet
+metadata:
+  name: my-client-auth-set
+  namespace: <namespace>
+  labels:
+    backup.events.ibm.com/component: clientauthenticationset
+spec:
+  eventEndpointManagementRef: <eem-instance-name>
+  controls:
+    - mtls
+    - sasl-oauth
