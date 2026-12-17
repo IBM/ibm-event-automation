@@ -1,0 +1,26 @@
+apiVersion: events.ibm.com/v1beta1
+kind: SourceTopic
+metadata:
+  name: my-source-topic
+  namespace: <namespace>
+  labels:
+    backup.events.ibm.com/component: sourcetopic
+spec:
+  eventEndpointManagementRef: <eem-instance-name>
+  displayName: My Source Topic
+  contact: <email>
+  encoding: <encoding>
+  kafkaClusterRef: <my-kafka-cluster>
+  topic:
+    name: <topic-name>
+  collaborators:
+    groups:
+      - <group-name>
+    contacts:
+      - <contact-name>
+  capability: consume
+  eventInformation:
+    type: <type-of-schema>
+    configMapName: <configmap-name>
+    schemaKey: schema
+    sampleMessagesKey: sampleMessages

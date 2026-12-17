@@ -1,0 +1,20 @@
+apiVersion: events.ibm.com/v1beta1
+kind: VirtualTopic
+metadata:
+  name: my-virtual-topic
+  namespace: <namespace>
+  labels:
+    backup.events.ibm.com/component: virtualtopic
+spec:
+  eventEndpointManagementRef: <eem-instance-name>
+  sourceTopicRef: <source-topic-name>
+  alias: <virtual-topic-alias>
+  displayName: My Virtual Topic
+  description: <description>
+  groupVisibility:
+    - <group-name>
+  controls:
+    - type: sasl-credentials # sasl-credentials | sasl-oauth | quota | schema-filtering | redaction | mtls | content-filtering
+  catalogs:
+    - id: eem-catalog
+      state: unpublished # published | unpublished | archived

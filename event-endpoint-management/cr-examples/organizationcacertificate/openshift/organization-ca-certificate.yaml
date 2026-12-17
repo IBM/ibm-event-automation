@@ -1,0 +1,10 @@
+apiVersion: events.ibm.com/v1beta1
+kind: OrganizationCACertificate
+metadata:
+  name: my-organization-ca-certificate
+  namespace: <namespace>
+  labels:
+    backup.events.ibm.com/component: organizationcacertificate
+spec:
+  eventEndpointManagementRef: <eem-instance-name>
+  caCertificateSecretRef: <ca-cert-secret>

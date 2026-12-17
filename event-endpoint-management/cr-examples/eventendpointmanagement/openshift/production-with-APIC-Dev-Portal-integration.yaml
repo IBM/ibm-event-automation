@@ -11,13 +11,6 @@ spec:
     metric: VIRTUAL_PROCESSOR_CORE
     use: EventAutomationProduction
   manager:
-    apic:
-      developerPortal:
-        - organization: eem
-          endpoint: <APIC Developer Portal URL>
-          authentication:
-            key: <name of the key holding username:password>
-            secretName: <secret-name>
     authConfig:
       authType: OIDC
       oidcConfig:
@@ -38,3 +31,10 @@ spec:
     storage:
       storageClassName: <storage-class>
       type: persistent-claim
+    apic:
+      developerPortal:
+        - organization: eem
+          endpoint: <APIC Developer Portal URL>
+          authentication:
+            key: <name of the key holding username:password>
+            secretName: <secret-name>

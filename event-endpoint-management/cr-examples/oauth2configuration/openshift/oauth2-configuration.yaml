@@ -1,0 +1,15 @@
+apiVersion: events.ibm.com/v1beta1
+kind: OAuth2Configuration
+metadata:
+  name: my-oauth2-config
+  namespace: <namespace>
+  labels:
+    backup.events.ibm.com/component: oauth2configuration
+spec:
+  eventEndpointManagementRef: <eem-instance-name>
+  displayName: My OAuth2 Configuration
+  type: OAUTH2
+  introspectionEndpoint:
+    url: <idp_introspection_endpoint_url>
+    credentialsSecretRef: <secret-with-clientId-and-clientSecret>
+  trustedCertificates: []

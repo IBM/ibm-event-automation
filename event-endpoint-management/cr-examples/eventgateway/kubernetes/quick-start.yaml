@@ -4,8 +4,8 @@ metadata:
   name: quick-start-gw
   labels:
     backup.events.ibm.com/component: eventgateway
-    events.ibm.com/manager: <manager-instance-name>
 spec:
+  eventEndpointManagementRef: <manager-instance-name>
   license:
     accept: false
     license: 'L-CYBH-K48BZQ'

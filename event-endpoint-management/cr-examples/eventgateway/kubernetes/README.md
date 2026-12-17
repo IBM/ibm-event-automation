@@ -18,4 +18,5 @@ To find out more about the samples see [the documentation](https://ibm.github.io
 
 - [quick-start.yaml](quick-start.yaml) : A sample yaml file for development environments.
     - features:
+        - Links to the Event Endpoint Management instance with `spec.eventEndpointManagementRef` (replace `<manager-instance-name>`)
         - Custom CPU and Memory resource settings
